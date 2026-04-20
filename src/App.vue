@@ -1,9 +1,21 @@
 <template>
-  <h1>新增一个标题</h1>
+  <div>
+    <router-view></router-view>
+  </div>
 </template>
 
-<script setup lang="ts">
+<script lang="ts">
+import { defineComponent } from 'vue'
 
+export default defineComponent({
+  setup () {
+    
+
+    return {}
+  }
+})
 </script>
 
-<style scoped lang="scss"></style>
+<style scoped>
+
+</style>

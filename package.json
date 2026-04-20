@@ -4,8 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --open",
     "build": "vue-tsc -b && vite build",
+    "build:test": "vue-tsc && vite build --mode test",
+    "build:pro": "vue-tsc && vite build --mode production",
     "preview": "vite preview",
     "lint": "eslint src",
     "fix": "eslint src --fix",
@@ -13,10 +15,17 @@
     "lint:eslint": "eslint src/**/*.{ts,vue} --cache --fix",
     "lint:style": "stylelint src/**/*.{css,scss,vue} --cache --fix",
     "prepare": "husky install",
-     "commitlint": "commitlint --config commitlint.config.cjs -e -V"
+    "commitlint": "commitlint --config commitlint.config.cjs -e -V",
+    "preinstall": "node ./scripts/preinstall.js"
   },
   "dependencies": {
-    "vue": "^3.5.32"
+    "@element-plus/icons-vue": "^2.3.2",
+    "axios": "^1.15.0",
+    "element-plus": "^2.13.6",
+    "nprogress": "^0.2.0",
+    "pinia": "2.0.34",
+    "vue": "^3.5.32",
+    "vue-router": "^5.0.4"
   },
   "devDependencies": {
     "@babel/eslint-parser": "^7.28.6",
@@ -27,6 +36,7 @@
     "@typescript-eslint/parser": "5.57.1",
     "@vitejs/plugin-vue": "^6.0.5",
     "@vue/tsconfig": "^0.9.1",
+    "esbuild": "0.11.3",
     "eslint": "8.38.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-import": "^2.32.0",
@@ -34,6 +44,7 @@
     "eslint-plugin-prettier": "^5.5.5",
     "eslint-plugin-vue": "9.10.0",
     "husky": "^8.0.0",
+    "mockjs": "^1.1.0",
     "postcss": "^8.5.9",
     "postcss-html": "^1.8.1",
     "postcss-scss": "^4.0.9",
@@ -51,6 +62,8 @@
     "stylelint-scss": "^7.0.0",
     "typescript": "~6.0.2",
     "vite": "^8.0.4",
+    "vite-plugin-mock": "2.9.6",
+    "vite-plugin-svg-icons": "^2.0.1",
     "vue-tsc": "^3.2.6"
   }
 }
