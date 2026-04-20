@@ -8,12 +8,12 @@ let useCategoryStore = defineStore('Category', {
       // 存储一级分类的数据和Id
       c1Arr: [],
       c1Id: '',
-      //存储二级分类的数据和Id 
+      //存储二级分类的数据和Id
       c2Arr: [],
       c2Id: '',
-      //存储三级分类的数据和Id 
+      //存储三级分类的数据和Id
       c3Arr: [],
-      c3Id: ''
+      c3Id: '',
     }
   },
   actions: {
@@ -32,14 +32,12 @@ let useCategoryStore = defineStore('Category', {
     async getC3() {
       let result = await reqC3(this.c2Id)
       // console.log(result)
-      if(result.code === 200){
+      if (result.code === 200) {
         this.c3Arr = result.data
       }
-    }
+    },
   },
 
-  getters: {
-
-  }
+  getters: {},
 })
 export default useCategoryStore

@@ -12,7 +12,7 @@ import pinia from '@/store/index'
 import '@/styles/index.scss'
 const app = createApp(App)
 app.use(ElementPlus, {
-  locale: zhCn
+  locale: zhCn,
 })
 
 app.use(globalComponent)

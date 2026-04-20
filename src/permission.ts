@@ -3,40 +3,40 @@ import router from '@/router/index'
 import setting from './setting'
 import nprogress from 'nprogress'
 import 'nprogress/nprogress.css'
-nprogress.configure({showSpinner:false})
+nprogress.configure({ showSpinner: false })
 import pinia from './store'
 import useUserStore from './store/modules/user'
 let userStore = useUserStore(pinia)
 // 全局守卫
 //全局前置守卫
 router.beforeEach(async (to, from, next) => {
-  document.title = `${setting.title }-${to.meta.title}`
-  nprogress.start();
+  document.title = `${setting.title}-${to.meta.title}`
+  nprogress.start()
   let token = userStore.token
-    const username = userStore.username
+  const username = userStore.username
   if (token) {
     // 用户登录判断
-    if(to.path === '/login'){
-      next({path:'/'})
-    }else{
-      if(username) {
+    if (to.path === '/login') {
+      next({ path: '/' })
+    } else {
+      if (username) {
         next()
-      }else{
+      } else {
         try {
           await userStore.userInfo()
           next()
         } catch (error) {
           await userStore.userLogout()
-          next({path:'/login',query:{redirect:to.path}})
+          next({ path: '/login', query: { redirect: to.path } })
         }
       }
     }
-  } else { 
+  } else {
     // 用户未登录判断
-    if(to.path==='/login'){
-      next();
-    }else {
-      next({path:'/login',query:{redirect:to.path}})
+    if (to.path === '/login') {
+      next()
+    } else {
+      next({ path: '/login', query: { redirect: to.path } })
     }
   }
 })

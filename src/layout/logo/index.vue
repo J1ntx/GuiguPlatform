@@ -1,6 +1,6 @@
 <template>
   <div class="logo" v-if="setting.logoHidden">
-    <img :src="setting.logo",alt="">
+    <img :src="setting.logo" ,alt="" />
     <p>{{ setting.title }}</p>
   </div>
 </template>
@@ -10,7 +10,7 @@ import setting from '@/setting'
 </script>
 <script lang="ts">
 export default {
-  name: 'Logo'
+  name: 'Logo',
 }
 </script>
 <style scoped lang="scss">
@@ -20,7 +20,7 @@ export default {
   color: white;
   display: flex;
   align-items: center;
-  padding:10px;
+  padding: 10px;
   img {
     width: 40px;
     height: 40px;
@@ -28,8 +28,8 @@ export default {
 
   p {
     font-size: $base-logo-title-fontSize;
-    margin:10px;
-     white-space: nowrap;
+    margin: 10px;
+    white-space: nowrap;
   }
 }
 </style>

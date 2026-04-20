@@ -6,7 +6,7 @@
       <!-- 展示菜单 -->
       <!-- 滚动组件 -->
       <el-scrollbar class="scrollbar">
-        <el-menu  
+        <el-menu
           background-color="#001529"
           text-color="white"
           :collapse="LayOutSettingStore.fold"
@@ -47,9 +47,8 @@ let $route = useRoute()
 </script>
 <script lang="ts">
 export default {
-  name: 'Layout'
+  name: 'Layout',
 }
-
 </script>
 <style scoped lang="scss">
 .layout_container {
@@ -71,7 +70,7 @@ export default {
         border-right: none;
       }
     }
-    
+
     &.fold {
       width: $base-menu-min-width;
     }

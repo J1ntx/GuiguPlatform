@@ -15,7 +15,7 @@ import Setting from './setting/index.vue'
 </script>
 <script lang="ts">
 export default {
-  name: 'Tabbar'
+  name: 'Tabbar',
 }
 </script>
 <style scoped lang="scss">
@@ -24,7 +24,12 @@ export default {
   height: 100%;
   display: flex;
   justify-content: space-between;
-  background-image: linear-gradient(to right, rgb(229, 223, 223), rgb(173, 166, 166), rgb(218, 203, 203));
+  background-image: linear-gradient(
+    to right,
+    rgb(229, 223, 223),
+    rgb(173, 166, 166),
+    rgb(218, 203, 203)
+  );
 
   .tabbar_left {
     display: flex;

@@ -1,8 +1,21 @@
 <template>
-  <el-button size="default" icon="Refresh" circle @click="updateRefsh"></el-button>
-  <el-button size="default" icon="FullScreen" circle @click="fullScreen"></el-button>
+  <el-button
+    size="default"
+    icon="Refresh"
+    circle
+    @click="updateRefsh"
+  ></el-button>
+  <el-button
+    size="default"
+    icon="FullScreen"
+    circle
+    @click="fullScreen"
+  ></el-button>
   <el-button size="default" icon="Setting" circle></el-button>
-  <img :src=userStore.avatar style="width: 24px;height: 24px;margin:0px 10px;border-radius: 50%;">
+  <img
+    :src="userStore.avatar"
+    style="width: 24px; height: 24px; margin: 0px 10px; border-radius: 50%"
+  />
   <!-- 下拉菜单 -->
   <el-dropdown>
     <span class="el-dropdown-link">
@@ -21,7 +34,7 @@
 
 <script setup lang="ts">
 import useLayOutSettingStore from '@/store/modules/setting'
-import useUserStore from '@/store/modules/user';
+import useUserStore from '@/store/modules/user'
 import { useRouter, useRoute } from 'vue-router'
 let LayOutSettingStore = useLayOutSettingStore()
 let userStore = useUserStore()
@@ -33,7 +46,7 @@ const updateRefsh = () => {
 const fullScreen = () => {
   let full = document.fullscreenElement
   if (!full) {
-    document.documentElement.requestFullscreen();
+    document.documentElement.requestFullscreen()
   } else {
     document.exitFullscreen()
   }
@@ -45,7 +58,7 @@ const logout = async () => {
 </script>
 <script lang="ts">
 export default {
-  name: 'Setting'
+  name: 'Setting',
 }
 </script>
 <style scoped></style>

@@ -3,17 +3,38 @@
     <el-row>
       <el-col :span="12" :xs="0"></el-col>
       <el-col :span="12" :xs="24">
-        <el-form class="login_form" :model="loginFrom" :rules="rules" ref="loginForms">
+        <el-form
+          class="login_form"
+          :model="loginFrom"
+          :rules="rules"
+          ref="loginForms"
+        >
           <h1>Hello</h1>
           <h2>欢迎来到硅谷甄选</h2>
           <el-form-item prop="username">
-            <el-input :prefix-icon="User" v-model="loginFrom.username"></el-input>
+            <el-input
+              :prefix-icon="User"
+              v-model="loginFrom.username"
+            ></el-input>
           </el-form-item>
           <el-form-item prop="password">
-            <el-input type="password" :prefix-icon="Lock" v-model="loginFrom.password" show-password></el-input>
+            <el-input
+              type="password"
+              :prefix-icon="Lock"
+              v-model="loginFrom.password"
+              show-password
+            ></el-input>
           </el-form-item>
           <el-form-item>
-            <el-button :loading="loading" class="login_btn" type="primary" size="default" @click="login">登录</el-button>
+            <el-button
+              :loading="loading"
+              class="login_btn"
+              type="primary"
+              size="default"
+              @click="login"
+            >
+              登录
+            </el-button>
           </el-form-item>
         </el-form>
       </el-col>
@@ -23,11 +44,11 @@
 
 <script setup lang="ts">
 import { User, Lock } from '@element-plus/icons-vue'
-import { reactive,ref } from 'vue'
+import { reactive, ref } from 'vue'
 import useUserStore from '@/store/modules/user'
-import { useRouter,useRoute } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 import { ElNotification } from 'element-plus'
-import {getTime} from '@/utils/time'
+import { getTime } from '@/utils/time'
 let $router = useRouter()
 let $route = useRoute()
 let useStore = useUserStore()
@@ -40,47 +61,47 @@ const login = async () => {
   try {
     await useStore.userLogin(loginFrom)
 
-    let redirect:any = $route.query.redirect
-        $router.push({path:redirect || '/'})
+    let redirect: any = $route.query.redirect
+    $router.push({ path: redirect || '/' })
     ElNotification({
       type: 'success',
       message: '欢迎回来',
-      title:`Hi,${getTime()}好`
+      title: `Hi,${getTime()}好`,
     })
   } catch (error) {
     console.log(error)
     ElNotification({
       type: 'error',
-      message: (error as Error).message
+      message: (error as Error).message,
     })
-  } finally{
+  } finally {
     loading.value = false
   }
 }
-const validaterUserName = (rule:any,value:any,callback:any) =>{
-  if(value.length >= 5){
+const validaterUserName = (rule: any, value: any, callback: any) => {
+  if (value.length >= 5) {
     callback()
-  }else{
+  } else {
     callback(new Error('账号长度至少五位'))
   }
 }
-const validaterPassword=(rule:any,value:any,callback:any) =>{
-    if(value.length >= 6){
+const validaterPassword = (rule: any, value: any, callback: any) => {
+  if (value.length >= 6) {
     callback()
-  }else{
+  } else {
     callback(new Error('密码长度至六位'))
   }
-} 
+}
 const rules = {
   username: [
     // {required:true,message:'用户名不能为空',trigger:'blur'},
     // {required:true,min:6,max:10,message:'账号长度至少六位',trigger:'change'}
-    {trigger:'change',validator:validaterUserName}
+    { trigger: 'change', validator: validaterUserName },
   ],
   password: [
     // {required:true,min:6,max:15,message:'密码的长度至少六位',trigger:'change'}
-    {trigger:'change',validator:validaterPassword}
-  ]
+    { trigger: 'change', validator: validaterPassword },
+  ],
 }
 </script>
 
@@ -103,7 +124,6 @@ const rules = {
   h1 {
     color: white;
     font-size: 40px;
-
   }
 
   h2 {

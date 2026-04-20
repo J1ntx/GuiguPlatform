@@ -6,10 +6,13 @@ enum API {
   ADDTRADEMARK_URL = '/admin/product/baseTrademark/save',
   UPDATETRADEMARK_URL = '/admin/product/baseTrademark/update',
   // 删除已有品牌
-  DELETE_URL = '/admin/product/baseTrademark/remove/'
+  DELETE_URL = '/admin/product/baseTrademark/remove/',
 }
 // 获取已有品牌的接口方法
-export const reqHasTrademark = (page: number, limit: number) => request.get<any, TradeMarkResponseData>(API.TRADEMARK_URL + `${page}/${limit}`)
+export const reqHasTrademark = (page: number, limit: number) =>
+  request.get<any, TradeMarkResponseData>(
+    API.TRADEMARK_URL + `${page}/${limit}`,
+  )
 // 添加与修改已有品牌接口方法
 export const reqAddOrUpdateTradeMark = (data: TradeMark) => {
   // 修改已有品牌的数据局
@@ -20,4 +23,5 @@ export const reqAddOrUpdateTradeMark = (data: TradeMark) => {
     return request.post<any, any>(API.ADDTRADEMARK_URL, data)
   }
 }
-export const reqDeleteTradeMark = (id:number)=>request.delete<any,any>(API.DELETE_URL+id)
+export const reqDeleteTradeMark = (id: number) =>
+  request.delete<any, any>(API.DELETE_URL + id)

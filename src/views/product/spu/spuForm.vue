@@ -1,68 +1,147 @@
 <template>
   <el-form label-width="100px">
     <el-form-item label="SPU名称">
-      <el-input v-model="SpuParams.spuName" placeholder="请你输入SPU名称"></el-input>
+      <el-input
+        v-model="SpuParams.spuName"
+        placeholder="请你输入SPU名称"
+      ></el-input>
     </el-form-item>
     <el-form-item label="SPU品牌">
       <el-select style="width: 240px" v-model="SpuParams.tmId">
-        <el-option v-for="(item, index) in AllTradeMark" :key="item.id" :label="item.tmName"
-          :value="item.id"></el-option>
+        <el-option
+          v-for="(item, index) in AllTradeMark"
+          :key="item.id"
+          :label="item.tmName"
+          :value="item.id"
+        ></el-option>
       </el-select>
     </el-form-item>
     <el-form-item label="SPU描述">
-      <el-input type="textarea" placeholder="请你输入SPU描述" v-model="SpuParams.description"></el-input>
+      <el-input
+        type="textarea"
+        placeholder="请你输入SPU描述"
+        v-model="SpuParams.description"
+      ></el-input>
     </el-form-item>
     <el-form-item label="SPU图片">
       <!-- v-model:file-list ->展示默认图片 -->
       <!-- action：上传图片的接口地址 -->
       <!-- list-type:文件列表的类型 -->
-      <el-upload v-model:file-list="imgList" action="/api/admin/product/fileUpload" list-type="picture-card"
-        :on-preview="handlePictureCardPreview" :on-remove="handleRemove" :before-upload="handleUpload"
-        :headers="headers">
+      <el-upload
+        v-model:file-list="imgList"
+        action="/api/admin/product/fileUpload"
+        list-type="picture-card"
+        :on-preview="handlePictureCardPreview"
+        :on-remove="handleRemove"
+        :before-upload="handleUpload"
+        :headers="headers"
+      >
         <el-icon>
           <Plus />
         </el-icon>
       </el-upload>
 
       <el-dialog v-model="dialogVisible">
-        <img w-full :src="dialogImageUrl" alt="Preview Image" style="width: 100%;height:100%" />
+        <img
+          w-full
+          :src="dialogImageUrl"
+          alt="Preview Image"
+          style="width: 100%; height: 100%"
+        />
       </el-dialog>
     </el-form-item>
     <el-form-item label="销售属性">
-      <el-select v-model="saleAttrIdAndAValueName" style="width: 240px"
-        :placeholder="unSelectSaleAttr.length ? `还未选择的有${unSelectSaleAttr.length}个` : '无'">
+      <el-select
+        v-model="saleAttrIdAndAValueName"
+        style="width: 240px"
+        :placeholder="
+          unSelectSaleAttr.length
+            ? `还未选择的有${unSelectSaleAttr.length}个`
+            : '无'
+        "
+      >
         <!-- 展示销售属性的下拉菜单 -->
-        <el-option :value="`${item.id}:${item.name}`" v-for="(item, index) in unSelectSaleAttr" :key="item.id"
-          :label="item.name"></el-option>
+        <el-option
+          :value="`${item.id}:${item.name}`"
+          v-for="(item, index) in unSelectSaleAttr"
+          :key="item.id"
+          :label="item.name"
+        ></el-option>
       </el-select>
-      <el-button @click="addSaleAttr" :disabled="saleAttrIdAndAValueName ? false : true" style="margin-left:10px"
-        type="primary" size="default" icon="Plus">添加属性</el-button>
+      <el-button
+        @click="addSaleAttr"
+        :disabled="saleAttrIdAndAValueName ? false : true"
+        style="margin-left: 10px"
+        type="primary"
+        size="default"
+        icon="Plus"
+      >
+        添加属性
+      </el-button>
       <!-- table展示销售属性与属性值的地方 -->
-      <el-table border style="margin:10px 0px" :data="saleAttr">
-        <el-table-column label="序号" type="index" align="center" width="80px"></el-table-column>
-        <el-table-column label="销售属性名字" width="120px" prop="saleAttrName"></el-table-column>
+      <el-table border style="margin: 10px 0px" :data="saleAttr">
+        <el-table-column
+          label="序号"
+          type="index"
+          align="center"
+          width="80px"
+        ></el-table-column>
+        <el-table-column
+          label="销售属性名字"
+          width="120px"
+          prop="saleAttrName"
+        ></el-table-column>
         <el-table-column label="销售属性值">
           <!-- row:即为当前SPU已有的销售属性对象 -->
           <template #="{ row, $index }">
-            <el-tag v-for="(item, $index) in row.spuSaleAttrValueList" :key="item.id" style="margin: 0px 5px"
-              class="mx-1" closable @close="row.spuSaleAttrValueList.splice($index, 1)">
+            <el-tag
+              v-for="(item, $index) in row.spuSaleAttrValueList"
+              :key="item.id"
+              style="margin: 0px 5px"
+              class="mx-1"
+              closable
+              @close="row.spuSaleAttrValueList.splice($index, 1)"
+            >
               {{ item.saleAttrValueName }}
             </el-tag>
-            <el-input @blur="toLook(row)" v-model="row.saleAttrValue" v-if="row.flag === true" placeholder="请你输入属性值"
-              size="small" style="width:100px"></el-input>
-            <el-button @click="toEdit(row)" v-else type="primary" size="small" icon="Plus"></el-button>
+            <el-input
+              @blur="toLook(row)"
+              v-model="row.saleAttrValue"
+              v-if="row.flag === true"
+              placeholder="请你输入属性值"
+              size="small"
+              style="width: 100px"
+            ></el-input>
+            <el-button
+              @click="toEdit(row)"
+              v-else
+              type="primary"
+              size="small"
+              icon="Plus"
+            ></el-button>
           </template>
         </el-table-column>
         <el-table-column label="操作" widt="120px">
           <template #="{ row, $index }">
-            <el-button type="primary" size="small" icon="Delete" @click="saleAttr.splice($index, 1)"></el-button>
+            <el-button
+              type="primary"
+              size="small"
+              icon="Delete"
+              @click="saleAttr.splice($index, 1)"
+            ></el-button>
           </template>
         </el-table-column>
       </el-table>
     </el-form-item>
     <el-form-item>
-      <el-button type="primary" size="default" @click="save"
-        :disabled="saleAttr.length > 0 ? false : true">保存</el-button>
+      <el-button
+        type="primary"
+        size="default"
+        @click="save"
+        :disabled="saleAttr.length > 0 ? false : true"
+      >
+        保存
+      </el-button>
       <el-button type="primary" size="default" @click="cancel">取消</el-button>
     </el-form-item>
   </el-form>
@@ -70,13 +149,30 @@
 
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import type { HasSaleAttr, HasSaleAttrResponseData, SaleAttr, SaleAttrValue, SpuData, SpuImg } from '@/api/product/spu/type';
-import { reqAllTradeMark, reqSpuImageList, reqSpuHasSaleAttr, reqAllSaleAttr, reqAddOrUpdateSpu } from '@/api/product/spu';
-import type { AllTradeMark, SpuHasImg, SaleAttrResponseData } from '@/api/product/spu/type';
-import type { TradeMark } from '@/api/product/trademark/type';
-import { ElMessage } from 'element-plus';
-import useUserStore from '@/store/modules/user';
-import { reqAddOrUpdateAttr } from '@/api/product/attr';
+import type {
+  HasSaleAttr,
+  HasSaleAttrResponseData,
+  SaleAttr,
+  SaleAttrValue,
+  SpuData,
+  SpuImg,
+} from '@/api/product/spu/type'
+import {
+  reqAllTradeMark,
+  reqSpuImageList,
+  reqSpuHasSaleAttr,
+  reqAllSaleAttr,
+  reqAddOrUpdateSpu,
+} from '@/api/product/spu'
+import type {
+  AllTradeMark,
+  SpuHasImg,
+  SaleAttrResponseData,
+} from '@/api/product/spu/type'
+import type { TradeMark } from '@/api/product/trademark/type'
+import { ElMessage } from 'element-plus'
+import useUserStore from '@/store/modules/user'
+import { reqAddOrUpdateAttr } from '@/api/product/attr'
 const userStore = useUserStore()
 let $emit = defineEmits(['changeScene'])
 // 点击取消按钮 通知父组件切换场景为1 展示已有的SPU数组
@@ -116,18 +212,18 @@ const initHasSpuData = async (spu: SpuData) => {
   // 获取全部品牌的数据
   let result: AllTradeMark = await reqAllTradeMark()
   // 获取某一个品牌旗下全部售卖商品的图片
-  let result1: SpuHasImg = await reqSpuImageList((spu.id as number))
+  let result1: SpuHasImg = await reqSpuImageList(spu.id as number)
   // 获取已有的spu销售属性类型
-  let result2: SaleAttrResponseData = await reqSpuHasSaleAttr((spu.id as number))
+  let result2: SaleAttrResponseData = await reqSpuHasSaleAttr(spu.id as number)
   // 获取全部SPU的销售属性
   let result3: HasSaleAttrResponseData = await reqAllSaleAttr()
   // 存储全部品牌的数据
   AllTradeMark.value = result.data
   // SPU对应的商品图片
-  imgList.value = result1.data.map(item => {
+  imgList.value = result1.data.map((item) => {
     return {
       name: item.imgName,
-      url: item.imgUrl
+      url: item.imgUrl,
     }
   })
   // 存储已有的SPU的销售属性
@@ -176,8 +272,8 @@ const handleUpload = (file: any) => {
 // 计算出当前SPU还未拥有的销售属性
 let unSelectSaleAttr = computed(() => {
   // 全部销售属性：颜色、版本、尺码
-  let unSelectArr = allSaleAttr.value.filter(item => {
-    return saleAttr.value.every(item1 => {
+  let unSelectArr = allSaleAttr.value.filter((item) => {
+    return saleAttr.value.every((item1) => {
       return item.name !== item1.saleAttrName
     })
   })
@@ -185,12 +281,13 @@ let unSelectSaleAttr = computed(() => {
 })
 // 添加销售属性的方法
 const addSaleAttr = () => {
-  const [baseSaleAttrId, saleAttrName] = saleAttrIdAndAValueName.value.split(':')
+  const [baseSaleAttrId, saleAttrName] =
+    saleAttrIdAndAValueName.value.split(':')
   //准备一个新的销售属性对象 将来带给服务器
   let newSaleAttr: SaleAttr = {
     baseSaleAttrId: Number(baseSaleAttrId),
     saleAttrName,
-    spuSaleAttrValueList: []
+    spuSaleAttrValueList: [],
   }
   saleAttr.value.push(newSaleAttr)
   saleAttrIdAndAValueName.value = ''
@@ -207,24 +304,24 @@ const toLook = (row: SaleAttr) => {
   const { baseSaleAttrId, saleAttrValue } = row
   let newSaleAttrValue: SaleAttrValue = {
     baseSaleAttrId,
-    saleAttrValueName: saleAttrValue as string
+    saleAttrValueName: saleAttrValue as string,
   }
   // 非法情况的判断
   if (saleAttrValue?.trim() === '') {
     ElMessage({
       type: 'error',
-      message: '属性值不能为空'
+      message: '属性值不能为空',
     })
     return
   }
   // 判断数组中是否有重复的
-  let repeat = row.spuSaleAttrValueList.find(item => {
+  let repeat = row.spuSaleAttrValueList.find((item) => {
     return item.saleAttrValueName === saleAttrValue
   })
   if (repeat) {
     ElMessage({
       type: 'error',
-      message: '属性值重复'
+      message: '属性值重复',
     })
     return
   }
@@ -232,7 +329,6 @@ const toLook = (row: SaleAttr) => {
   row.spuSaleAttrValueList.push(newSaleAttrValue)
   // 切换为查看模式
   row.flag = false
-
 }
 // 保存按钮的回调
 const save = async () => {
@@ -248,14 +344,17 @@ const save = async () => {
   if (result.code === 200) {
     ElMessage({
       type: 'success',
-      message: SpuParams.value.id ? '更新成功' : '添加成功'
+      message: SpuParams.value.id ? '更新成功' : '添加成功',
     })
     // 通知父组件切换场景为场景0
-    $emit('changeScene', { flag: 0, params: SpuParams.value.id ? 'update' : 'add' })
+    $emit('changeScene', {
+      flag: 0,
+      params: SpuParams.value.id ? 'update' : 'add',
+    })
   } else {
     ElMessage({
       type: 'error',
-      message: SpuParams.value.id ? '更新失败' : '添加失败'
+      message: SpuParams.value.id ? '更新失败' : '添加失败',
     })
   }
 }

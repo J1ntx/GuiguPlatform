@@ -1,6 +1,10 @@
 import { defineStore } from 'pinia'
 import { reqLogin, reqUserInfo, reqLogout } from '@/api/user'
-import type { loginFormData,loginResponseData,userInfoResponseData } from '@/api/user/type'
+import type {
+  loginFormData,
+  loginResponseData,
+  userInfoResponseData,
+} from '@/api/user/type'
 import type { UserState } from './types/type'
 import { SET_TOKEN, GET_TOKEN, REMOVE_TOKEN } from '@/utils/token'
 import { constantRoute } from '@/router/routes'
@@ -10,15 +14,15 @@ let useUserStore = defineStore('User', {
       token: GET_TOKEN(),
       menuRoutes: constantRoute,
       username: '',
-      avatar: ''
+      avatar: '',
     }
   },
   actions: {
     async userLogin(data: loginFormData) {
-      let result:loginResponseData= await reqLogin(data)
+      let result: loginResponseData = await reqLogin(data)
       // console.log(result)
       if (result.code === 200) {
-        this.token = (result.data as string)
+        this.token = result.data as string
         SET_TOKEN(result.data as string)
         return 'ok'
       } else {
@@ -26,8 +30,8 @@ let useUserStore = defineStore('User', {
       }
     },
     async userInfo() {
-      let result:userInfoResponseData = await reqUserInfo()
-      // console.log(result) 
+      let result: userInfoResponseData = await reqUserInfo()
+      // console.log(result)
       if (result.code === 200) {
         this.username = result.data.name
         this.avatar = result.data.avatar
@@ -37,7 +41,7 @@ let useUserStore = defineStore('User', {
       }
     },
     async userLogout() {
-      let result:any = await reqLogout()
+      let result: any = await reqLogout()
       // console.log  (result)
       if (result.code === 200) {
         this.token = ''
@@ -45,13 +49,11 @@ let useUserStore = defineStore('User', {
         this.avatar = ''
         REMOVE_TOKEN()
         return 'ok'
-      }else {
+      } else {
         return Promise.reject(new Error(result.message))
       }
-    }
+    },
   },
-  getters: {
-
-  }
+  getters: {},
 })
 export default useUserStore

@@ -4,7 +4,8 @@ import type { SkuResponseData } from './type'
 
 enum API {
   // 获取已有的商品的数据 -SKU
-  SKU_URL = '/admin/product/list/'
+  SKU_URL = '/admin/product/list/',
 }
 // 获取商品SKU的接口
-export const reqSkuList =(page:number,limit:number)=>request.get<any,SkuResponseData>(API.SKU_URL+`${page}/${limit}`)
+export const reqSkuList = (page: number, limit: number) =>
+  request.get<any, SkuResponseData>(API.SKU_URL + `${page}/${limit}`)
