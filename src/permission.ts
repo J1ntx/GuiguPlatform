@@ -1,6 +1,7 @@
 // 路由鉴权
 import router from '@/router/index'
 import setting from './setting'
+//@ts-ignore
 import nprogress from 'nprogress'
 import 'nprogress/nprogress.css'
 nprogress.configure({ showSpinner: false })
@@ -9,7 +10,7 @@ import useUserStore from './store/modules/user'
 let userStore = useUserStore(pinia)
 // 全局守卫
 //全局前置守卫
-router.beforeEach(async (to, from, next) => {
+router.beforeEach(async (to, _from, next) => {
   document.title = `${setting.title}-${to.meta.title}`
   nprogress.start()
   let token = userStore.token
@@ -23,8 +24,11 @@ router.beforeEach(async (to, from, next) => {
         next()
       } else {
         try {
+          // 获取用户信息
           await userStore.userInfo()
-          next()
+          // 放行
+          // 万一：刷新的时候是异步路由，有可能获取到用户信息、异步路由还没有加载完毕
+          next({ ...to })
         } catch (error) {
           await userStore.userLogout()
           next({ path: '/login', query: { redirect: to.path } })
@@ -41,7 +45,7 @@ router.beforeEach(async (to, from, next) => {
   }
 })
 // 全局后置守卫
-router.afterEach((to, from, next) => {
+router.afterEach(() => {
   nprogress.done()
 })
 // 用户未登录：只能访问登录页

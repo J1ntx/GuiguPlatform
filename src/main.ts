@@ -10,6 +10,8 @@ import globalComponent from '@/components/index'
 import router from './router'
 import pinia from '@/store/index'
 import '@/styles/index.scss'
+// 暗黑模式需要的样式
+import 'element-plus/theme-chalk/dark/css-vars.css'
 const app = createApp(App)
 app.use(ElementPlus, {
   locale: zhCn,
@@ -20,3 +22,5 @@ app.use(router)
 import './permission'
 app.mount('#app')
 app.use(pinia)
+import { isHasButton } from '@/directive/has'
+isHasButton(app)

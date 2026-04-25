@@ -9,7 +9,7 @@
     <el-form-item label="SPU品牌">
       <el-select style="width: 240px" v-model="SpuParams.tmId">
         <el-option
-          v-for="(item, index) in AllTradeMark"
+          v-for="item in AllTradeMark"
           :key="item.id"
           :label="item.tmName"
           :value="item.id"
@@ -63,7 +63,7 @@
         <!-- 展示销售属性的下拉菜单 -->
         <el-option
           :value="`${item.id}:${item.name}`"
-          v-for="(item, index) in unSelectSaleAttr"
+          v-for="item in unSelectSaleAttr"
           :key="item.id"
           :label="item.name"
         ></el-option>
@@ -93,7 +93,7 @@
         ></el-table-column>
         <el-table-column label="销售属性值">
           <!-- row:即为当前SPU已有的销售属性对象 -->
-          <template #="{ row, $index }">
+          <template #="{ row }">
             <el-tag
               v-for="(item, $index) in row.spuSaleAttrValueList"
               :key="item.id"
@@ -122,7 +122,7 @@
           </template>
         </el-table-column>
         <el-table-column label="操作" widt="120px">
-          <template #="{ row, $index }">
+          <template #="{ $index }">
             <el-button
               type="primary"
               size="small"
@@ -172,7 +172,6 @@ import type {
 import type { TradeMark } from '@/api/product/trademark/type'
 import { ElMessage } from 'element-plus'
 import useUserStore from '@/store/modules/user'
-import { reqAddOrUpdateAttr } from '@/api/product/attr'
 const userStore = useUserStore()
 let $emit = defineEmits(['changeScene'])
 // 点击取消按钮 通知父组件切换场景为1 展示已有的SPU数组
@@ -230,7 +229,7 @@ const initHasSpuData = async (spu: SpuData) => {
   saleAttr.value = result2.data
   // 存储全部的销售属性
   allSaleAttr.value = result3.data
-  console.log(result, result1, result2, result3)
+  console.log(imgList.value)
 }
 // 照片墙点击预览按钮的时候触发的钩子
 const handlePictureCardPreview = (file: any) => {

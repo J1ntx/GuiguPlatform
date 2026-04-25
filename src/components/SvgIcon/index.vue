@@ -1,6 +1,5 @@
 <template>
   <div>
-    <h1>SVG测试</h1>
     <svg :style="{ width, height }">
       <use :xlink:href="prefix + name" :fill="color"></use>
     </svg>

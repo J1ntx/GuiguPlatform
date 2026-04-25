@@ -1,3 +1,4 @@
+// 对外暴露配置路由（常量路由）：全部用户都可以访问到的路由
 export const constantRoute = [
   {
     path: '/login',
@@ -47,6 +48,10 @@ export const constantRoute = [
       icon: 'Platform',
     },
   },
+]
+
+// 异步路由
+export const asyncRoute = [
   {
     path: '/acl',
     component: () => import('@/layout/index.vue'),
@@ -60,7 +65,7 @@ export const constantRoute = [
       {
         path: '/acl/user',
         component: () => import('@/views/acl/user/index.vue'),
-        name: 'USER',
+        name: 'User',
         meta: {
           title: '用户管理',
           icon: 'User',
@@ -117,7 +122,7 @@ export const constantRoute = [
       {
         path: '/product/spu',
         component: () => import('@/views/product/spu/index.vue'),
-        name: 'SPU',
+        name: 'Spu',
         meta: {
           title: 'SPU管理',
           icon: 'Calendar',
@@ -126,7 +131,7 @@ export const constantRoute = [
       {
         path: '/product/sku',
         component: () => import('@/views/product/sku/index.vue'),
-        name: 'SKU',
+        name: 'Sku',
         meta: {
           title: 'Sku管理',
           icon: 'Orange',
@@ -134,6 +139,9 @@ export const constantRoute = [
       },
     ],
   },
+]
+
+export const anyRoute = [
   {
     path: '/:pathMatch(.*)*',
     redirect: '/404',

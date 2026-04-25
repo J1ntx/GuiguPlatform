@@ -78,14 +78,14 @@ const login = async () => {
     loading.value = false
   }
 }
-const validaterUserName = (rule: any, value: any, callback: any) => {
+const validaterUserName = (_rule: any, value: any, callback: any) => {
   if (value.length >= 5) {
     callback()
   } else {
     callback(new Error('账号长度至少五位'))
   }
 }
-const validaterPassword = (rule: any, value: any, callback: any) => {
+const validaterPassword = (_rule: any, value: any, callback: any) => {
   if (value.length >= 6) {
     callback()
   } else {

@@ -27,7 +27,7 @@
             show-overflow-tooltip
           ></el-table-column>
           <el-table-column label="SPU操作">
-            <template #="{ row, $index }">
+            <template #="{ row }">
               <el-button
                 type="primary"
                 size="small"
@@ -117,7 +117,7 @@ import type {
   SkuData,
   SpuData,
 } from '@/api/product/spu/type'
-import { onBeforeMount, onBeforeUnmount, ref, watch } from 'vue'
+import { onBeforeUnmount, ref, watch } from 'vue'
 import { reqHasSpu, reqRemoveSpu, reqSkuList } from '@/api/product/spu'
 import SpuForm from './spuForm.vue'
 import SkuForm from './skuForm.vue'

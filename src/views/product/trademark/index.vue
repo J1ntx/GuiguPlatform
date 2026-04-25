@@ -2,6 +2,7 @@
   <div>
     <el-card>
       <el-button
+        v-has="`btn.Trademark.add`"
         type="primary"
         size="default"
         icon="Plus"
@@ -31,7 +32,7 @@
           </template>
         </el-table-column>
         <el-table-column label="品牌操作">
-          <template #="{ row, $index }">
+          <template #="{ row }">
             <el-button
               type="primary"
               size="small"
@@ -241,21 +242,21 @@ const beforeAvatarUpload: UploadProps['beforeUpload'] = (rawFile) => {
 // 图片上传成功钩子
 const handleAvatarSuccess: UploadProps['onSuccess'] = (
   response,
-  uploadFile,
+  _uploadFile,
 ) => {
   // response即为当前这次上传图片post请求服务器返回的数据
   // console.log(uploadFile,response)
   trademarkParams.logoUrl = response.data
   formRef.value.clearValidate('logoUrl')
 }
-const validatorTmName = (rule: any, value: any, callBack: any) => {
+const validatorTmName = (_rule: any, value: any, callBack: any) => {
   if (value.trim().length >= 2) {
     callBack()
   } else {
     callBack(new Error('品牌名称位数大于等于两位'))
   }
 }
-const validatorLogoUrl = (rule: any, value: any, callBack: any) => {
+const validatorLogoUrl = (_rule: any, value: any, callBack: any) => {
   if (value) {
     callBack()
   } else {
